@@ -1,0 +1,134 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 0. Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    // Role Lookup
+    function getUserData(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function hasRole(role) {
+      return isSignedIn() && getUserData(request.auth.uid).role == role;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidUser(data) {
+      return data.fullName is string && data.fullName.size() <= 100 &&
+             data.companyName is string && data.companyName.size() <= 150 &&
+             data.taxId is string && data.taxId.size() <= 50 &&
+             data.email == request.auth.token.email &&
+             data.role in ['buyer', 'supplier', 'admin'] &&
+             data.createdAt == request.time &&
+             data.updatedAt == request.time;
+    }
+
+    function isValidRFQ(data) {
+      return data.material is string && data.material.size() <= 200 &&
+             data.quantity is string && data.quantity.size() <= 100 &&
+             data.status in ['Teklif Toplanıyor', 'Değerlendirmede', 'Tamamlandı', 'İptal Edildi'] &&
+             data.buyerId == request.auth.uid &&
+             data.createdAt == request.time;
+    }
+
+    function isValidBid(data, rfqId) {
+      return data.rfqId == rfqId &&
+             data.supplierId == request.auth.uid &&
+             data.price is number && data.price > 0 &&
+             data.createdAt == request.time;
+    }
+
+    // --- Match Blocks ---
+
+    // USERS
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(incoming()) && 
+                    incoming().keys().hasAll(['fullName', 'email', 'role', 'createdAt', 'companyName', 'taxId', 'updatedAt']) && 
+                    incoming().keys().size() == 7;
+      
+      // Prevent role change after creation
+      allow update: if isOwner(userId) && 
+                    incoming().role == existing().role &&
+                    incoming().email == existing().email &&
+                    incoming().updatedAt == request.time &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'companyName', 'taxId', 'updatedAt']);
+    }
+
+    // RFQS
+    match /rfqs/{rfqId} {
+      // Listed queries must filter by buyerId if not searching globally (but usually everyone can see available ones)
+      // For privacy, we might limit global list to just status 'Teklif Toplanıyor'
+      allow list: if isSignedIn() && (
+        resource.data.buyerId == request.auth.uid || 
+        resource.data.status == 'Teklif Toplanıyor'
+      );
+      
+      allow get: if isSignedIn();
+      
+      allow create: if isSignedIn() && hasRole('buyer') && isValidId(rfqId) && isValidRFQ(incoming());
+      
+      allow update: if isOwner(existing().buyerId) && 
+                    incoming().buyerId == existing().buyerId &&
+                    incoming().createdAt == existing().createdAt &&
+                    (
+                      // Action: Update Status
+                      (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                      // Action: Edit Details (only if still recruiting)
+                      (existing().status == 'Teklif Toplanıyor' && incoming().diff(existing()).affectedKeys().hasOnly(['material', 'quantity', 'date', 'updatedAt']))
+                    );
+      
+      allow delete: if isOwner(existing().buyerId) && existing().status == 'Teklif Toplanıyor';
+
+      // BIDS (Subcollection)
+      match /bids/{bidId} {
+        // Buyer can see all bids for their RFQ
+        // Supplier can only see their own bid
+        allow list, get: if isSignedIn() && (
+          get(/databases/$(database)/documents/rfqs/$(rfqId)).data.buyerId == request.auth.uid ||
+          resource.data.supplierId == request.auth.uid
+        );
+
+        allow create: if isSignedIn() && hasRole('supplier') && 
+                      isValidId(bidId) && isValidBid(incoming(), rfqId) &&
+                      get(/databases/$(database)/documents/rfqs/$(rfqId)).data.status == 'Teklif Toplanıyor';
+        
+        allow update: if isOwner(existing().supplierId) && 
+                      incoming().supplierId == existing().supplierId &&
+                      incoming().rfqId == existing().rfqId &&
+                      incoming().diff(existing()).affectedKeys().hasOnly(['price', 'deliveryTime', 'updatedAt']);
+      }
+    }
+  }
+}

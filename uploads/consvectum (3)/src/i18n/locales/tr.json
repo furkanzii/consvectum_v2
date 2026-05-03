@@ -1,0 +1,105 @@
+{
+  "nav": {
+    "home": "Ana Sayfa",
+    "buyer": "Alıcı Portalı",
+    "supplier": "Tedarikçi Ağı",
+    "catalog": "Ürün Kataloğu",
+    "rfq": "E-İhale (RFQ)",
+    "logistics": "Lojistik Takip",
+    "investors": "Yatırımcı İlişkileri",
+    "contact": "İletişim & Destek",
+    "login": "Kullanıcı Girişi / Kayıt",
+    "demo": "Demo Talebi"
+  },
+  "footer": {
+    "about": "Consvectum Hakkında",
+    "investors": "Yatırımcılar",
+    "privacy": "Gizlilik Politikası",
+    "kvkk": "KVKK Uyumluluğu",
+    "rights": "© 2024 Consvectum. Tüm hakları saklıdır."
+  },
+  "prices": {
+    "title": "Küresel Piyasa Endeksleri",
+    "status": "Sistem Durumu: Gerçek Zamanlı (Aktif)",
+    "info": "Veriler gösterge niteliğindedir. Fiili işlem fiyatları hacim ve koşullara göre değişiklik gösterebilir.",
+    "items": {
+      "p1": { "name": "HEA 240 Profil", "unit": "TL/ton", "notes": "Küresel hurda fiyatları baskısı." },
+      "p2": { "name": "İnşaat Demiri Ø12", "unit": "TL/ton", "notes": "İç piyasa talebi dengeli." },
+      "p3": { "name": "Galvaniz Sac 1mm", "unit": "TL/ton", "notes": "Yeni kapasite artışları fiyatları gevşetti." },
+      "p4": { "name": "Bakır Boru DN15", "unit": "TL/metre", "notes": "LME bakır stoklarında azalma." },
+      "p5": { "name": "Alüminyum Profil", "unit": "TL/kg", "notes": "Enerji maliyetleri sabitlendi." }
+    }
+  },
+  "hero": {
+    "badge": "Stratejik Tedarik Ekosistemi",
+    "title": "Tedarik Operasyonlarınızı <gold>%60 Hızlandırın</gold>",
+    "subtitle": "Tam fiyat şeffaflığı, gerçek zamanlı karşılaştırmalı analizler ve uçtan uca sipariş otomasyonu — EPC yüklenicileri ve endüstriyel liderler için tasarlandı.",
+    "cta_demo": "Demo Randevusu Al",
+    "cta_how": "Çözüme Genel Bakış",
+    "stats": {
+      "faster": "Artan Operasyon Hızı",
+      "more_offers": "Ortalama Teklif Verimi",
+      "security": "Veri ve Belge Bütünlüğü"
+    }
+  },
+  "problems": {
+    "label": "Operasyonel Zorluklar",
+    "title": "Modern tedarikte verimliliği <gold>sekteye uğratan</gold> üç temel unsur",
+    "p1": {
+      "title": "Fiyat Şeffaflığı Eksikliği",
+      "desc": "Parçalı iletişim kanalları asimetrik bilgi akışına neden olur. Piyasa verilerine dayalı karşılaştırma yapmadan piyasa dalgalanmalarına karşı savunmasız kalırsınız.",
+      "tag": "Yapısal Eksiklik"
+    },
+    "p2": {
+      "title": "Veri ve Belge Fragmantasyonu",
+      "desc": "Kritik belgelerin farklı sistemlerde depolanması denetim izini koparır. Kaybolan fatura ve irsaliyeler ciddi uyumluluk riskleri oluşturur.",
+      "tag": "Kurumsal Risk"
+    },
+    "p3": {
+      "title": "Sistemik Gecikme (Hiyerarşi)",
+      "desc": "Manuel onay süreçleri ve birimler arası senkronizasyon eksikliği, proje teslim tarihlerini ve bütçe planlarını doğrudan tehlikeye atar.",
+      "tag": "Atalet"
+    }
+  },
+  "solution": {
+    "label": "Consvectum Avantajı",
+    "title": "Karmaşık tedarik zincirleri için <gold>mühendislik çözümleri</gold>",
+    "before": "Geleneksel Tedarik Süreci",
+    "after": "Dijital Yaşam Döngüsü Yönetimi",
+    "before_label": "Mevcut Durum",
+    "after_label": "Consvectum İle",
+    "items": {
+      "before": [
+        "Telefon ve e-posta üzerinden yürütülen kopuk iletişim",
+        "Manuel normalizasyon gerektiren heterojen teklif formatları",
+        "Statik tablolarla sınırlı sipariş denetimi",
+        "3 ila 7 gün süren hantal onay döngüleri",
+        "Sorgulama bazlı yürütülen reaktif lojistik takibi",
+        "KVKK ve uyumluluk riski taşıyan dağınık dokümantasyon"
+      ],
+      "after": [
+        "Merkezi RFQ ile tüm paydaşların anlık katılımı",
+        "Otomatik teklif analitiği ve karşılaştırmalı verimlilik",
+        "Kesintisiz görünürlük sağlayan yönetici paneli",
+        "4 saatin altına indirilen dijital otomasyonlu onay süreçleri",
+        "Konum bazlı ve öngörücü lojistik entegrasyonu",
+        "Küresel standartlara uyumlu, şifreli dijital arşiv"
+      ]
+    }
+  },
+  "steps": {
+    "label": "Operasyonel İş Akışı",
+    "title": "Beş stratejik aşamada <gold>kusursuz entegrasyon</gold>",
+    "s1": { "title": "RFQ Yapılandırma", "desc": "Akıllı şablonları kullanarak teknik şartnameleri ve malzeme listelerini standartlaştırın." },
+    "s2": { "title": "Pazar Katılımı", "desc": "Onaylı tedarikçi ağını güvenli ve şeffaf bir ihale ortamında aynı anda sisteme dahil edin." },
+    "s3": { "title": "Karşılaştırmalı Analiz", "desc": "Maliyet, teslimat terminleri ve tarihsel performans verilerini analitik yöntemlerle inceleyin." },
+    "s4": { "title": "Güvenli Yürütme", "desc": "Sözleşmeleri dijital imza ile onaylayın; otomatik e-fatura ve muhasebe kayıtlarını tetikleyin." },
+    "s5": { "title": "Kesintisiz Denetim", "desc": "Sevkiyatları harita üzerinden izleyin ve her proje için değişmez bir dijital belge arşivi oluşturun." }
+  },
+  "cta": {
+    "label": "Stratejik İş Birliği",
+    "title": "Platformu <gold>tüm detaylarıyla</gold> deneyimleyin",
+    "subtitle": "Endüstriyel danışmanlarımız, proje gereksinimlerinize özel çözüm mimarisini 24 saat içinde hazırlayacaktır.",
+    "btn": "Demo Başlat"
+  }
+}

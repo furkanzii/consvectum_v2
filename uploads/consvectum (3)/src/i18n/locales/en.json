@@ -1,0 +1,105 @@
+{
+  "nav": {
+    "home": "Home",
+    "buyer": "Buyer Portal",
+    "supplier": "Supplier Network",
+    "catalog": "Product Catalog",
+    "rfq": "E-Tendering (RFQ)",
+    "logistics": "Logistics Tracking",
+    "investors": "Investor Relations",
+    "contact": "Contact & Support",
+    "login": "User Portal / Register",
+    "demo": "Schedule Demo"
+  },
+  "footer": {
+    "about": "About Consvectum",
+    "investors": "Investors",
+    "privacy": "Privacy Policy",
+    "kvkk": "GDPR Compliance",
+    "rights": "© 2024 Consvectum. All rights reserved."
+  },
+  "prices": {
+    "title": "Global Market Indices",
+    "status": "System Status: Real-time (Active)",
+    "info": "Values are provided for benchmark purposes. Actual transaction prices may vary based on volume and terms.",
+    "items": {
+      "p1": { "name": "HEA 240 Profile", "unit": "USD/ton", "notes": "Pressure from global scrap prices." },
+      "p2": { "name": "Rebar Ø12", "unit": "USD/ton", "notes": "Domestic market demand balanced." },
+      "p3": { "name": "Galvanized Sheet 1mm", "unit": "USD/ton", "notes": "New capacity increases eased prices." },
+      "p4": { "name": "Copper Pipe DN15", "unit": "USD/meter", "notes": "Decrease in LME copper inventories." },
+      "p5": { "name": "Aluminum Profile", "unit": "USD/kg", "notes": "Energy costs stabilized." }
+    }
+  },
+  "hero": {
+    "badge": "Strategic Procurement Ecosystem",
+    "title": "Accelerate Your <gold>Procurement Velocity by 60%</gold>",
+    "subtitle": "Achieve absolute price transparency, real-time comparisons, and automated lifecycle management—engineered specifically for EPC contractors and industrial leaders.",
+    "cta_demo": "Schedule Demo",
+    "cta_how": "Solution Overview",
+    "stats": {
+      "faster": "Increased Velocity",
+      "more_offers": "Average Quote Yield",
+      "security": "Asset Integrity"
+    }
+  },
+  "problems": {
+    "label": "Operational Challenges",
+    "title": "The three fundamental <gold>inefficiencies</gold> in modern procurement",
+    "p1": {
+      "title": "Lack of Real-time Transparency",
+      "desc": "Fragmented communication channels lead to asymmetric information. Without competitive benchmarking, you are operating blindly against market fluctuations.",
+      "tag": "Structural Deficit"
+    },
+    "p2": {
+      "title": "Data Fragmentation",
+      "desc": "Critical procurement documents are often siloed in disparate systems. Losing audit trails for invoices and waybills creates significant compliance liabilities.",
+      "tag": "Enterprise Risk"
+    },
+    "p3": {
+      "title": "Systemic Latency",
+      "desc": "Manual approval hierarchies and lack of cross-departmental synchronization cause project-critical delays and budget overruns.",
+      "tag": "Inertia"
+    }
+  },
+  "solution": {
+    "label": "The Consvectum Advantage",
+    "title": "Engineered <gold>solutions</gold> for complex supply chains",
+    "before": "Traditional Procurement",
+    "after": "Digital Lifecycle Management",
+    "before_label": "Legacy State",
+    "after_label": "With Consvectum",
+    "items": {
+      "before": [
+        "Siloed communication via fragmented phone and email chains",
+        "Heterogeneous quote formats requiring manual normalization",
+        "Order monitoring limited to static spreadsheets",
+        "Extended approval cycles spanning 3–7 business days",
+        "Manual logistics tracking via reactive inquiries",
+        "Decentralized document storage posing high compliance risks"
+      ],
+      "after": [
+        "Simultaneous multi-vendor engagement via centralized RFQ",
+        "Automated quote normalization and side-by-side analytics",
+        "Real-time visibility through a unified executive dashboard",
+        "Digital workflow automation with sub-4-hour approval cycles",
+        "Geospatial logistics integration with predictive notifications",
+        "Encrypted multi-tier archive, strictly compliant with global standards"
+      ]
+    }
+  },
+  "steps": {
+    "label": "Operational Workflow",
+    "title": "Seamless integration in <gold>five strategic phases</gold>",
+    "s1": { "title": "Configure RFQ", "desc": "Standardize technical specifications and bill of materials using intelligent templates." },
+    "s2": { "title": "Market Engagement", "desc": "Engage verified global suppliers simultaneously through a secure, transparent tendering environment." },
+    "s3": { "title": "Comparative Analytics", "desc": "Leverage data-driven insights to analyze cost, lead times, and historical vendor performance." },
+    "s4": { "title": "Secure Execution", "desc": "Authenticate agreements with digital signatures; trigger automated ledger and e-invoicing entries." },
+    "s5": { "title": "Continuous Oversight", "desc": "Monitor active shipments via geospatial tracking and maintain a per-project immutable document archive." }
+  },
+  "cta": {
+    "label": "Strategic Partnership",
+    "title": "Experience the platform in <gold>full fidelity</gold>",
+    "subtitle": "Our industrial consultants will design a bespoke solution architecture for your project requirements within 24 hours.",
+    "btn": "Initialize Demo"
+  }
+}

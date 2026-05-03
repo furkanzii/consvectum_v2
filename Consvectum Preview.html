@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CONSVECTUM — Strategic Procurement Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --gold: #c8a96e;
+    --gold-dim: rgba(200,169,110,0.12);
+    --gold-line: rgba(200,169,110,0.28);
+    --text: #e8e4dc;
+    --text-dim: rgba(232,228,220,0.68);
+    --text-faint: rgba(232,228,220,0.28);
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+  h1,h2,h3,h4,h5,h6 { font-family: var(--serif); font-weight: 300; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-line); border-radius: 2px; }
+
+  /* UTILS */
+  .gold { color: var(--gold); }
+  .serif { font-family: var(--serif); }
+  .mono { font-family: var(--mono); }
+  .text-dim { color: var(--text-dim); }
+  .text-faint { color: var(--text-faint); }
+
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content:''; display:block; width:32px; height:1px; background: var(--gold-line); }
+  .section-title { font-family: var(--serif); font-size: clamp(36px,4vw,58px); font-weight: 300; line-height: 1.1; color: var(--text); margin-bottom: 48px; }
+  .section-title em { font-style: normal; color: var(--gold); }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: var(--bg);
+    padding: 14px 36px; border-radius: 4px; font-family: var(--sans); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s; text-decoration: none;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text-dim);
+    padding: 14px 36px; border-radius: 4px; font-family: var(--sans); font-size: 13px; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.14);
+    cursor: pointer; transition: border-color 0.2s, color 0.2s; text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--gold-line); color: var(--text); }
+
+  /* PAGE SYSTEM */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ═══════════════════════════ NAVBAR ═══════════════════════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 48px; display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.3s; background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+  nav.scrolled { background: rgba(10,10,10,0.96); backdrop-filter: blur(20px); padding: 16px 48px; border-bottom: 1px solid var(--gold-line); }
+  .nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; text-decoration: none; color: var(--text); }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-link {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-dim); cursor: pointer; transition: color 0.2s; text-decoration: none; background: none; border: none; font-family: var(--sans);
+  }
+  .nav-link:hover, .nav-link.active { color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .nav-demo-btn { background: var(--gold); color: var(--bg); padding: 8px 20px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border: none; font-family: var(--sans); transition: opacity 0.2s; }
+  .nav-demo-btn:hover { opacity: 0.88; }
+
+  /* ═══════════════════════════ HOME PAGE ═══════════════════════════ */
+  #page-home { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 128px 40px 96px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0; z-index:-1;
+    background: repeating-linear-gradient(rgba(200,169,110,0.04) 0 1px, transparent 1px 60px),
+                repeating-linear-gradient(90deg, rgba(200,169,110,0.04) 0 1px, transparent 1px 60px);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 80%);
+  }
+  .hero-glow { position:absolute; top:20%; left:50%; transform:translateX(-50%); width:600px; height:400px; background:radial-gradient(ellipse, rgba(200,169,110,0.08), transparent 70%); pointer-events:none; z-index:-1; }
+  .hero-badge { display:inline-flex; align-items:center; gap:12px; color:var(--gold); font-size:11px; font-weight:500; letter-spacing:0.25em; text-transform:uppercase; margin-bottom:28px; }
+  .hero-badge::before,.hero-badge::after { content:''; display:block; width:32px; height:1px; background:var(--gold-line); }
+  .hero-h1 { font-family:var(--serif); font-size:clamp(52px,7vw,96px); font-weight:300; line-height:1.05; letter-spacing:-0.01em; margin-bottom:28px; max-width:900px; }
+  .hero-sub { font-size:17px; font-weight:300; color:var(--text-dim); max-width:540px; line-height:1.7; margin-bottom:48px; }
+  .hero-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; }
+  .hero-stats { margin-top:128px; display:flex; gap:48px; align-items:center; }
+  .hero-stat { text-align:center; }
+  .hero-stat-num { font-family:var(--serif); font-size:38px; color:var(--gold); line-height:1; }
+  .hero-stat-lbl { font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.12em; margin-top:8px; }
+  .hero-divider { width:1px; height:40px; background:var(--text-faint); }
+
+  /* Price Widget */
+  .price-widget { background:var(--bg2); border-top:1px solid var(--gold-line); border-bottom:1px solid var(--gold-line); padding:20px 48px; display:flex; align-items:center; gap:48px; overflow:hidden; }
+  .price-ticker { display:flex; gap:48px; animation: ticker 30s linear infinite; white-space:nowrap; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .price-item { display:flex; align-items:center; gap:16px; flex-shrink:0; }
+  .price-name { font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.08em; }
+  .price-val { font-family:var(--mono); font-size:13px; color:var(--text); font-weight:500; }
+  .price-up { color:#4ade80; font-size:10px; }
+  .price-down { color:#f87171; font-size:10px; }
+  .price-label { font-size:10px; color:var(--gold); text-transform:uppercase; letter-spacing:0.2em; font-weight:500; white-space:nowrap; flex-shrink:0; padding-right:24px; border-right:1px solid var(--gold-line); }
+
+  /* Problems */
+  .problems-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.05); border-radius:2px; overflow:hidden; }
+  .problem-card { background:var(--bg2); padding:48px; position:relative; overflow:hidden; }
+  .problem-card::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); transition:transform 0.5s; }
+  .problem-card:hover::after { transform:scaleX(1); }
+  .problem-num { font-family:var(--serif); font-size:64px; font-weight:100; color:rgba(200,169,110,0.1); position:absolute; top:28px; right:36px; transition:color 0.3s; }
+  .problem-card:hover .problem-num { color:rgba(200,169,110,0.2); }
+  .problem-icon { width:44px; height:44px; background:var(--gold-dim); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:28px; }
+  .problem-icon svg { width:20px; height:20px; stroke:var(--gold); fill:none; stroke-width:2; }
+  .problem-title { font-family:var(--serif); font-size:24px; margin-bottom:14px; line-height:1.3; }
+  .problem-desc { font-size:14px; color:var(--text-dim); line-height:1.7; margin-bottom:20px; }
+  .problem-tag { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:5px 12px; border-radius:2px; }
+  .tag-blue { color:#60a5fa; background:rgba(96,165,250,0.1); }
+  .tag-red { color:#f87171; background:rgba(248,113,113,0.1); }
+  .tag-orange { color:#fb923c; background:rgba(251,146,60,0.1); }
+
+  /* Before / After */
+  .ba-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.05); }
+  .ba-col { padding:48px; }
+  .ba-col.before { background:#161616; }
+  .ba-col.after { background:linear-gradient(135deg,#161610,#161614); }
+  .ba-header { display:flex; align-items:center; gap:12px; margin-bottom:36px; }
+  .ba-badge { font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; padding:4px 12px; border-radius:2px; }
+  .ba-badge.before-badge { background:rgba(255,255,255,0.05); color:var(--text-faint); }
+  .ba-badge.after-badge { background:var(--gold); color:var(--bg); }
+  .ba-label { font-family:var(--serif); font-size:22px; }
+  .ba-item { display:flex; gap:14px; align-items:flex-start; margin-bottom:24px; }
+  .ba-dot { width:6px; height:6px; border-radius:50%; margin-top:8px; flex-shrink:0; }
+  .ba-dot.before-dot { background:rgba(248,113,113,0.6); }
+  .ba-dot.after-dot { background:var(--gold); }
+  .ba-text { font-size:14px; line-height:1.7; }
+
+  /* Steps */
+  .steps-row { display:flex; gap:0; position:relative; }
+  .steps-row::before { content:''; position:absolute; top:40px; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold-line),transparent); }
+  .step-col { flex:1; padding:0 28px; text-align:center; position:relative; }
+  .step-num { width:80px; height:80px; border:1px solid var(--gold-line); background:var(--bg); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 28px; position:relative; z-index:1; transition:all 0.3s; }
+  .step-col:hover .step-num { background:var(--gold-dim); border-color:var(--gold); }
+  .step-num span { font-family:var(--serif); font-size:28px; color:var(--gold); }
+  .step-arrow { position:absolute; top:32px; right:-2px; color:var(--gold-line); font-size:18px; z-index:2; }
+  .step-title { font-family:var(--serif); font-size:20px; margin-bottom:10px; }
+  .step-desc { font-size:13px; color:var(--text-dim); line-height:1.7; }
+
+  /* CTA Section */
+  .cta-section { padding:128px 24px; text-align:center; background:linear-gradient(to bottom, var(--bg), #0d0c09); }
+
+  /* ═══════════════════════════ BUYER PAGE ═══════════════════════════ */
+  #page-buyer { animation: fadeIn 0.4s ease; }
+  .buyer-layout { display:flex; min-height:100vh; padding-top:80px; }
+  .sidebar { width:256px; border-right:1px solid var(--gold-line); display:flex; flex-direction:column; padding:24px; gap:32px; background:rgba(17,17,17,0.5); flex-shrink:0; }
+  .sidebar-section-label { font-size:10px; font-weight:700; color:rgba(200,169,110,0.6); text-transform:uppercase; letter-spacing:0.2em; margin-bottom:16px; padding:0 12px; }
+  .sidebar-link { width:100%; display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:6px; font-size:13px; cursor:pointer; transition:all 0.2s; background:none; border:none; font-family:var(--sans); color:var(--text-dim); text-align:left; }
+  .sidebar-link:hover { color:var(--gold); background:rgba(255,255,255,0.04); }
+  .sidebar-link.active { background:var(--gold-dim); color:var(--gold); font-weight:500; border-right:2px solid var(--gold); }
+  .sidebar-icon { color:rgba(200,169,110,0.4); display:flex; }
+  .sidebar-link.active .sidebar-icon { color:var(--gold); }
+  .buyer-main { flex:1; padding:48px; }
+  .buyer-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:48px; gap:24px; }
+  .stat-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px; }
+  .stat-card { background:var(--bg2); border:1px solid var(--gold-line); padding:24px; border-radius:8px; position:relative; overflow:hidden; }
+  .stat-card::after { content:''; position:absolute; top:-24px; right:-24px; width:80px; height:80px; background:rgba(200,169,110,0.05); border-radius:50%; blur:20px; transition:all 0.3s; }
+  .stat-card:hover::after { background:rgba(200,169,110,0.1); }
+  .stat-label { font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; }
+  .stat-val { font-family:var(--serif); font-size:32px; margin-bottom:4px; }
+  .stat-sub { font-size:11px; color:rgba(200,169,110,0.6); }
+
+  .rfq-table-wrap { background:var(--bg2); border:1px solid var(--gold-line); border-radius:8px; overflow:hidden; }
+  .rfq-table-head { padding:24px; border-bottom:1px solid rgba(200,169,110,0.05); display:flex; justify-content:space-between; align-items:center; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead tr { background:rgba(255,255,255,0.02); }
+  th { padding:16px; text-align:left; font-size:11px; font-weight:600; color:rgba(200,169,110,0.8); border-bottom:1px solid rgba(200,169,110,0.1); white-space:nowrap; }
+  td { padding:16px; border-bottom:1px solid rgba(255,255,255,0.04); color:var(--text-dim); }
+  tbody tr:hover { background:rgba(255,255,255,0.02); }
+  tbody tr:last-child td { border-bottom:none; }
+  .rfq-table-foot { padding:16px 24px; border-top:1px solid rgba(200,169,110,0.05); display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; }
+  .search-input { background:var(--bg); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:6px 12px 6px 32px; font-size:12px; color:var(--text); outline:none; font-family:var(--sans); width:192px; }
+  .search-input:focus { border-color:rgba(200,169,110,0.3); }
+  .search-wrap { position:relative; }
+  .search-icon { position:absolute; left:10px; top:50%; transform:translateY(-50%); width:14px; height:14px; color:var(--text-faint); }
+  .badge-bid { background:rgba(200,169,110,0.1); color:var(--gold); padding:2px 10px; border-radius:999px; font-size:11px; font-weight:500; border:1px solid rgba(200,169,110,0.2); }
+  .status-badge { padding:3px 10px; border-radius:4px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; border:1px solid; }
+  .status-collecting { color:var(--gold); background:rgba(200,169,110,0.05); border-color:rgba(200,169,110,0.3); }
+  .status-review { color:#60a5fa; background:rgba(96,165,250,0.05); border-color:rgba(96,165,250,0.3); }
+  .status-done { color:#4ade80; background:rgba(74,222,128,0.05); border-color:rgba(74,222,128,0.3); }
+  .status-cancelled { color:#f87171; background:rgba(248,113,113,0.05); border-color:rgba(248,113,113,0.3); }
+  .mono-cell { font-family:var(--mono); font-size:11px; }
+  .primary-cell { color:var(--text); font-weight:500; }
+  .page-btns { display:flex; gap:8px; }
+  .page-btn { padding:4px 12px; border:1px solid rgba(255,255,255,0.1); border-radius:4px; background:none; color:var(--text-dim); font-size:11px; cursor:pointer; font-family:var(--sans); transition:border-color 0.2s; }
+  .page-btn:hover { border-color:rgba(200,169,110,0.3); }
+
+  /* ═══════════════════════════ SUPPLIER PAGE ═══════════════════════════ */
+  #page-supplier { animation: fadeIn 0.4s ease; }
+  .supplier-wrap { padding: 128px 48px 96px; max-width:1200px; margin:0 auto; }
+  .overview-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:64px; }
+  .overview-card { background:var(--bg2); border:1px solid var(--gold-line); padding:24px; border-radius:8px; text-align:center; transition:background 0.2s; }
+  .overview-card:hover { background:rgba(200,169,110,0.04); }
+  .overview-icon { display:flex; justify-content:center; margin-bottom:16px; color:var(--gold); }
+  .overview-icon svg { width:24px; height:24px; stroke:var(--gold); fill:none; stroke-width:1.5; }
+  .overview-lbl { font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.15em; margin-bottom:4px; }
+  .overview-val { font-family:var(--serif); font-size:24px; }
+  .overview-sub { font-size:10px; color:rgba(200,169,110,0.6); text-transform:uppercase; }
+  .tender-list { display:flex; flex-direction:column; gap:24px; }
+  .tender-card { background:var(--bg2); border:1px solid var(--gold-line); padding:32px; border-radius:2px; position:relative; overflow:hidden; transition:border-color 0.3s; }
+  .tender-card:hover { border-color:rgba(200,169,110,0.4); }
+  .tender-urgent-bar { position:absolute; top:0; left:0; width:4px; height:100%; background:rgba(248,113,113,0.5); }
+  .tender-inner { display:flex; align-items:center; justify-content:space-between; gap:32px; }
+  .tender-meta { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .tender-id { font-family:var(--mono); font-size:10px; color:var(--gold); padding:3px 8px; border:1px solid rgba(200,169,110,0.2); background:rgba(200,169,110,0.05); border-radius:2px; }
+  .tender-loc { font-size:11px; color:var(--text-faint); display:flex; align-items:center; gap:4px; }
+  .tender-title { font-family:var(--serif); font-size:24px; margin-bottom:8px; transition:color 0.2s; }
+  .tender-card:hover .tender-title { color:var(--gold); }
+  .tender-details { display:flex; gap:24px; flex-wrap:wrap; }
+  .tender-detail { font-size:14px; }
+  .tender-detail-lbl { color:var(--text-faint); margin-right:8px; }
+  .tender-detail-val { color:var(--text); font-weight:500; }
+  .tender-right { display:flex; flex-direction:column; align-items:flex-end; gap:16px; flex-shrink:0; padding-left:32px; border-left:1px solid rgba(200,169,110,0.1); }
+  .deadline-label { font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+  .deadline-urgent { color:#f87171; font-size:14px; font-weight:500; }
+  .deadline-normal { color:var(--text); font-size:14px; font-weight:500; }
+  .notif-btn { background:var(--bg2); border:1px solid rgba(200,169,110,0.2); padding:16px 24px; border-radius:8px; display:flex; align-items:center; gap:12px; cursor:pointer; transition:border-color 0.2s; }
+  .notif-btn:hover { border-color:rgba(200,169,110,0.5); }
+  .notif-btn svg { width:20px; height:20px; stroke:var(--gold); fill:none; stroke-width:1.5; }
+
+  /* ═══════════════════════════ AUTH PAGE ═══════════════════════════ */
+  #page-auth { animation: fadeIn 0.4s ease; }
+  .auth-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:128px 24px 80px; position:relative; overflow:hidden; }
+  .auth-glow-top { position:absolute; top:-10%; right:-10%; width:40%; height:40%; background:rgba(200,169,110,0.05); border-radius:50%; filter:blur(120px); }
+  .auth-glow-bot { position:absolute; bottom:-10%; left:-10%; width:40%; height:40%; background:rgba(200,169,110,0.05); border-radius:50%; filter:blur(120px); }
+  .auth-card { width:100%; max-width:480px; background:var(--bg2); border:1px solid rgba(200,169,110,0.1); padding:40px; border-radius:8px; position:relative; z-index:1; box-shadow:0 25px 60px rgba(0,0,0,0.5); }
+  .role-switcher { display:flex; background:var(--bg); padding:4px; border-radius:6px; border:1px solid rgba(255,255,255,0.05); margin-bottom:32px; }
+  .role-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; border:none; border-radius:4px; cursor:pointer; font-family:var(--sans); transition:all 0.2s; background:none; color:var(--text-dim); }
+  .role-btn:hover { color:var(--text); }
+  .role-btn.active { background:var(--gold); color:var(--bg); }
+  .role-btn svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
+  .auth-title { font-family:var(--serif); font-size:30px; margin-bottom:8px; }
+  .auth-sub { font-size:14px; color:var(--text-dim); font-weight:300; margin-bottom:32px; }
+  .form-group { position:relative; margin-bottom:20px; }
+  .form-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); width:16px; height:16px; stroke:rgba(200,169,110,0.6); fill:none; stroke-width:2; }
+  .form-input { width:100%; background:var(--bg); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:14px 16px 14px 44px; font-size:14px; color:var(--text); font-family:var(--sans); outline:none; transition:border-color 0.2s; }
+  .form-input:focus { border-color:rgba(200,169,110,0.5); }
+  .form-input::placeholder { color:var(--text-faint); }
+  .auth-submit { width:100%; background:var(--gold); color:var(--bg); padding:16px; border-radius:4px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; font-family:var(--sans); transition:opacity 0.2s; margin-top:8px; }
+  .auth-submit:hover { opacity:0.88; }
+  .auth-toggle { margin-top:32px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.05); text-align:center; font-size:13px; color:var(--text-dim); }
+  .auth-toggle-btn { color:var(--gold); background:none; border:none; cursor:pointer; font-family:var(--sans); font-size:13px; font-weight:500; margin-left:8px; }
+  .auth-toggle-btn:hover { text-decoration:underline; }
+  .auth-back { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); font-size:11px; display:flex; align-items:center; gap:8px; color:var(--text-faint); cursor:pointer; text-transform:uppercase; letter-spacing:0.15em; background:none; border:none; font-family:var(--sans); transition:color 0.2s; }
+  .auth-back:hover { color:var(--gold); }
+  .register-fields { overflow:hidden; max-height:0; transition:max-height 0.4s ease; }
+  .register-fields.open { max-height:300px; }
+
+  /* ═══════════════════════════ CONTACT PAGE ═══════════════════════════ */
+  #page-contact { animation: fadeIn 0.4s ease; }
+  .contact-wrap { max-width:1200px; margin:0 auto; padding:128px 48px 96px; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+  .contact-form-label { font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; display:block; }
+  .contact-input { width:100%; background:var(--bg); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:12px 16px; font-size:14px; color:var(--text); font-family:var(--sans); outline:none; transition:border-color 0.2s; margin-bottom:20px; }
+  .contact-input:focus { border-color:rgba(200,169,110,0.4); }
+  .contact-input::placeholder { color:var(--text-faint); }
+  textarea.contact-input { resize:vertical; min-height:120px; }
+  .contact-info-item { display:flex; gap:16px; margin-bottom:32px; }
+  .contact-info-icon { width:40px; height:40px; background:var(--gold-dim); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .contact-info-icon svg { width:16px; height:16px; stroke:var(--gold); fill:none; stroke-width:2; }
+  .contact-info-lbl { font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px; }
+  .contact-info-val { font-size:15px; color:var(--text); }
+
+  /* ═══════════════════════════ CATALOG PAGE ═══════════════════════════ */
+  #page-catalog { animation: fadeIn 0.4s ease; }
+  .catalog-wrap { max-width:1200px; margin:0 auto; padding:128px 48px 96px; }
+  .catalog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .catalog-card { background:var(--bg2); border:1px solid var(--gold-line); padding:32px; border-radius:4px; transition:border-color 0.3s; }
+  .catalog-card:hover { border-color:rgba(200,169,110,0.4); }
+  .catalog-img { width:100%; height:160px; background:repeating-linear-gradient(45deg, rgba(200,169,110,0.04) 0, rgba(200,169,110,0.04) 1px, transparent 1px, transparent 12px); border:1px solid rgba(200,169,110,0.1); border-radius:2px; display:flex; align-items:center; justify-content:center; margin-bottom:24px; color:var(--text-faint); font-size:11px; font-family:var(--mono); text-align:center; }
+  .catalog-title { font-family:var(--serif); font-size:20px; margin-bottom:8px; }
+  .catalog-sub { font-size:13px; color:var(--text-dim); margin-bottom:16px; }
+  .catalog-price { font-family:var(--mono); font-size:15px; color:var(--gold); }
+
+  /* ═══════════════════════════ ABOUT PAGE ═══════════════════════════ */
+  #page-about { animation: fadeIn 0.4s ease; }
+  .about-wrap { max-width:1200px; margin:0 auto; padding:128px 48px 96px; }
+  .about-hero { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; margin-bottom:96px; }
+  .team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .team-card { background:var(--bg2); border:1px solid var(--gold-line); padding:32px; border-radius:4px; text-align:center; }
+  .team-avatar { width:80px; height:80px; background:var(--gold-dim); border-radius:50%; margin:0 auto 16px; border:1px solid var(--gold-line); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:28px; color:var(--gold); }
+  .team-name { font-family:var(--serif); font-size:20px; margin-bottom:4px; }
+  .team-role { font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; }
+
+  /* ═══════════════════════════ INVESTORS PAGE ═══════════════════════════ */
+  #page-investors { animation: fadeIn 0.4s ease; }
+  .investors-wrap { max-width:1200px; margin:0 auto; padding:128px 48px 96px; }
+  .investors-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:64px; }
+  .metric-card { background:var(--bg2); border:1px solid var(--gold-line); padding:32px; border-radius:4px; }
+  .metric-lbl { font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:8px; }
+  .metric-val { font-family:var(--serif); font-size:36px; color:var(--gold); margin-bottom:4px; }
+  .metric-sub { font-size:12px; color:var(--text-dim); }
+
+  /* ═══════════════════════════ RFQ & LOGISTICS ═══════════════════════════ */
+  #page-rfq, #page-logistics { animation: fadeIn 0.4s ease; }
+  .inner-page-wrap { max-width:900px; margin:0 auto; padding:128px 48px 96px; }
+
+  /* ═══════════════════════════ FOOTER ═══════════════════════════ */
+  footer { background:var(--bg2); border-top:1px solid var(--gold-line); padding:48px; }
+  .footer-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:var(--serif); font-size:20px; letter-spacing:0.12em; text-transform:uppercase; }
+  .footer-links { display:flex; gap:32px; }
+  .footer-link { font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; cursor:pointer; transition:color 0.2s; background:none; border:none; font-family:var(--sans); }
+  .footer-link:hover { color:var(--gold); }
+  .footer-copy { font-size:11px; color:var(--text-faint); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .problems-grid, .ba-grid, .contact-grid, .catalog-grid, .team-grid, .steps-row, .about-hero { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 24px; }
+    .hero-divider { display: none; }
+    .overview-grid, .investors-metrics { grid-template-columns: 1fr 1fr; }
+    .stat-cards { grid-template-columns: 1fr; }
+    .buyer-layout { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
+    .tender-inner { flex-direction: column; }
+    .tender-right { border-left: none; padding-left: 0; border-top: 1px solid rgba(200,169,110,0.1); padding-top: 16px; align-items: flex-start; }
+    .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .supplier-wrap, .contact-wrap, .catalog-wrap, .about-wrap, .investors-wrap, .inner-page-wrap, .buyer-main { padding-left: 24px; padding-right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="main-nav">
+  <a class="nav-logo" onclick="showPage('home')">CONS<span>VECTUM</span></a>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')" id="nl-home">Anasayfa</button>
+    <button class="nav-link" onclick="showPage('buyer')" id="nl-buyer">Alıcı Portalı</button>
+    <button class="nav-link" onclick="showPage('supplier')" id="nl-supplier">Tedarikçi</button>
+    <button class="nav-link" onclick="showPage('catalog')" id="nl-catalog">Katalog</button>
+    <button class="nav-link" onclick="showPage('rfq')" id="nl-rfq">E-İhale (RFQ)</button>
+    <button class="nav-link" onclick="showPage('logistics')" id="nl-logistics">Lojistik</button>
+    <button class="nav-link" onclick="showPage('investors')" id="nl-investors">Yatırımcılar</button>
+    <button class="nav-link" onclick="showPage('contact')" id="nl-contact">İletişim</button>
+  </div>
+  <div class="nav-right">
+    <button class="nav-link" onclick="showPage('auth')">Giriş / Üye Ol</button>
+    <button class="nav-demo-btn" onclick="showPage('contact')">Demo Talep Et</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HOME ═══════════════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">Strategic Procurement Ecosystem</div>
+    <h1 class="hero-h1">
+      Tedarik Sürecini<br><span class="gold">%60 Hızlandır</span>
+    </h1>
+    <p class="hero-sub">Mutlak fiyat şeffaflığı, gerçek zamanlı karşılaştırma ve otomatik yaşam döngüsü yönetimi — EPC yüklenicileri ve endüstri liderleri için özel olarak tasarlandı.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('contact')">Demo Talep Et</button>
+      <button class="btn-ghost" onclick="showPage('buyer')">Çözüm Genel Bakışı</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">%60</div>
+        <div class="hero-stat-lbl">Artan Hız</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3×</div>
+        <div class="hero-stat-lbl">Ort. Teklif Sayısı</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">%100</div>
+        <div class="hero-stat-lbl">Veri Güvenliği</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price Ticker -->
+  <div class="price-widget">
+    <div class="price-label">Piyasa Endeksleri</div>
+    <div style="overflow:hidden;flex:1;">
+      <div class="price-ticker" id="ticker">
+        <div class="price-item"><span class="price-name">HEA 240 Profil</span><span class="price-val">$847</span><span class="price-up">▲ 1.2%</span></div>
+        <div class="price-item"><span class="price-name">Beton Demiri Ø12</span><span class="price-val">$612</span><span class="price-down">▼ 0.4%</span></div>
+        <div class="price-item"><span class="price-name">Galvaniz Sac 1mm</span><span class="price-val">$980</span><span class="price-down">▼ 0.8%</span></div>
+        <div class="price-item"><span class="price-name">Bakır Boru DN15</span><span class="price-val">$14.20</span><span class="price-up">▲ 2.1%</span></div>
+        <div class="price-item"><span class="price-name">Alüminyum Profil</span><span class="price-val">$2.18</span><span class="price-up">▲ 0.3%</span></div>
+        <!-- duplicate for seamless loop -->
+        <div class="price-item"><span class="price-name">HEA 240 Profil</span><span class="price-val">$847</span><span class="price-up">▲ 1.2%</span></div>
+        <div class="price-item"><span class="price-name">Beton Demiri Ø12</span><span class="price-val">$612</span><span class="price-down">▼ 0.4%</span></div>
+        <div class="price-item"><span class="price-name">Galvaniz Sac 1mm</span><span class="price-val">$980</span><span class="price-down">▼ 0.8%</span></div>
+        <div class="price-item"><span class="price-name">Bakır Boru DN15</span><span class="price-val">$14.20</span><span class="price-up">▲ 2.1%</span></div>
+        <div class="price-item"><span class="price-name">Alüminyum Profil</span><span class="price-val">$2.18</span><span class="price-up">▲ 0.3%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Problems -->
+  <section style="padding:96px 48px; max-width:1200px; margin:0 auto;">
+    <div class="section-label">Operasyonel Zorluklar</div>
+    <h2 class="section-title">Sektörün <em>kırdığı</em> üç temel süreç</h2>
+    <div class="problems-grid">
+      <div class="problem-card">
+        <div class="problem-num">01</div>
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3 class="problem-title">Gerçek Zamanlı Şeffaflık Eksikliği</h3>
+        <p class="problem-desc">Dağınık iletişim kanalları asimetrik bilgiye yol açar. Rekabetçi kıyaslama olmadan piyasa dalgalanmalarına karşı körlükle hareket edersiniz.</p>
+        <span class="problem-tag tag-blue">Yapısal Açık</span>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02</div>
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3 class="problem-title">Veri Parçalanması</h3>
+        <p class="problem-desc">Kritik tedarik belgeleri farklı sistemlere dağılmış olarak saklanır. Fatura ve irsaliyelerin denetim izinin kaybolması ciddi uyumsuzluk riskleri yaratır.</p>
+        <span class="problem-tag tag-red">Kurumsal Risk</span>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03</div>
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="problem-title">Sistemik Gecikme</h3>
+        <p class="problem-desc">Manuel onay hiyerarşileri ve departmanlar arası koordinasyon eksikliği, projeye kritik gecikmeler ve bütçe aşımlarına neden olur.</p>
+        <span class="problem-tag tag-orange">Atalet</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After -->
+  <section style="background:var(--bg2); padding:96px 48px;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="section-label">Consvectum Avantajı</div>
+      <h2 class="section-title">Her soruna karşı <em>somut bir yanıt</em></h2>
+      <div class="ba-grid">
+        <div class="ba-col before">
+          <div class="ba-header">
+            <span class="ba-badge before-badge">Geleneksel Durum</span>
+            <span class="ba-label">Geleneksel Tedarik</span>
+          </div>
+          <div class="ba-item"><div class="ba-dot before-dot"></div><p class="ba-text text-dim">Telefon ve e-posta zincirleri üzerinden yürütülen dağınık iletişim</p></div>
+          <div class="ba-item"><div class="ba-dot before-dot"></div><p class="ba-text text-dim">Manuel normalleştirme gerektiren heterojen teklif formatları</p></div>
+          <div class="ba-item"><div class="ba-dot before-dot"></div><p class="ba-text text-dim">Statik elektronik tablolarla sınırlı sipariş izleme</p></div>
+          <div class="ba-item"><div class="ba-dot before-dot"></div><p class="ba-text text-dim">3–7 iş günü süren uzun onay döngüleri</p></div>
+          <div class="ba-item"><div class="ba-dot before-dot"></div><p class="ba-text text-dim">Reaktif sorgularla manuel lojistik takibi</p></div>
+        </div>
+        <div class="ba-col after">
+          <div class="ba-header">
+            <span class="ba-badge after-badge">Consvectum ile</span>
+            <span class="ba-label">Dijital Yaşam Döngüsü</span>
+          </div>
+          <div class="ba-item"><div class="ba-dot after-dot"></div><p class="ba-text">Merkezi RFQ üzerinden eş zamanlı çoklu tedarikçi katılımı</p></div>
+          <div class="ba-item"><div class="ba-dot after-dot"></div><p class="ba-text">Otomatik teklif normalleştirme ve yan yana analitik</p></div>
+          <div class="ba-item"><div class="ba-dot after-dot"></div><p class="ba-text">Birleşik yönetici panosu ile gerçek zamanlı görünürlük</p></div>
+          <div class="ba-item"><div class="ba-dot after-dot"></div><p class="ba-text">4 saatin altında onay döngüsüyle dijital iş akışı otomasyonu</p></div>
+          <div class="ba-item"><div class="ba-dot after-dot"></div><p class="ba-text">Tahmine dayalı bildirimler ve coğrafi lojistik entegrasyonu</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section style="padding:96px 48px; overflow:hidden;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="section-label">Operasyonel İş Akışı</div>
+      <h2 class="section-title">Beş adımda <em>eksiksiz tedarik</em></h2>
+      <div class="steps-row">
+        <div class="step-col"><div class="step-num"><span>1</span></div><h3 class="step-title">RFQ Yapılandır</h3><p class="step-desc">Akıllı şablonlar ile teknik şartname ve malzeme listelerini standartlaştırın.</p><span class="step-arrow">→</span></div>
+        <div class="step-col"><div class="step-num"><span>2</span></div><h3 class="step-title">Piyasa Katılımı</h3><p class="step-desc">Güvenli ve şeffaf ihale ortamında global tedarikçilerle eş zamanlı teklif toplayın.</p><span class="step-arrow">→</span></div>
+        <div class="step-col"><div class="step-num"><span>3</span></div><h3 class="step-title">Karşılaştırmalı Analiz</h3><p class="step-desc">Maliyet, teslim süresi ve geçmiş tedarikçi performansını veri odaklı analiz edin.</p><span class="step-arrow">→</span></div>
+        <div class="step-col"><div class="step-num"><span>4</span></div><h3 class="step-title">Güvenli İcra</h3><p class="step-desc">Dijital imzayla sözleşmeleri onaylayın; otomatik muhasebe ve e-fatura kayıtlarını tetikleyin.</p><span class="step-arrow">→</span></div>
+        <div class="step-col"><div class="step-num"><span>5</span></div><h3 class="step-title">Sürekli Gözetim</h3><p class="step-desc">Aktif sevkiyatları coğrafi izleme ile takip edin, proje bazlı değiştirilemez arşiv tutun.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-label" style="justify-content:center;">Stratejik Ortaklık</div>
+    <h2 class="section-title" style="max-width:600px; margin:0 auto 24px;">Platformu <em>canlı görün</em></h2>
+    <p style="color:var(--text-dim); margin-bottom:40px; font-size:17px;">Endüstri danışmanlarımız 24 saat içinde projenize özel çözüm mimarisi tasarlayacak.</p>
+    <button class="btn-primary" style="padding:16px 48px; font-size:14px;" onclick="showPage('contact')">Demo Başlat</button>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">CONS<span style="color:var(--gold)">VECTUM</span></div>
+      <div class="footer-links">
+        <button class="footer-link" onclick="showPage('about')">Hakkımızda</button>
+        <button class="footer-link" onclick="showPage('investors')">Yatırımcılar</button>
+        <button class="footer-link">Gizlilik Politikası</button>
+        <button class="footer-link">KVKK</button>
+      </div>
+      <div class="footer-copy">© 2024 Consvectum. Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════ BUYER PORTAL ═══════════════════════ -->
+<div class="page" id="page-buyer">
+  <div class="buyer-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-section-label">Menü</div>
+        <button class="sidebar-link" onclick="setTab('dashboard')">
+          <span class="sidebar-icon"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+          Panel
+        </button>
+        <button class="sidebar-link" onclick="setTab('new')">
+          <span class="sidebar-icon"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+          Yeni RFQ Oluştur
+        </button>
+        <button class="sidebar-link active" id="tab-requests" onclick="setTab('requests')">
+          <span class="sidebar-icon"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          Geçmiş Talepler
+        </button>
+        <button class="sidebar-link" onclick="setTab('orders')">
+          <span class="sidebar-icon"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          Siparişlerim
+        </button>
+      </div>
+      <div style="margin-top:auto;">
+        <button class="sidebar-link"><span class="sidebar-icon"><svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Ayarlar</button>
+      </div>
+    </aside>
+    <main class="buyer-main">
+      <div style="max-width:1100px; margin:0 auto;">
+        <div class="buyer-header">
+          <div>
+            <div class="section-label" style="margin-bottom:8px;">Yönetim Paneli</div>
+            <h1 style="font-family:var(--serif); font-size:36px;">Hoş Geldiniz, <span class="gold" style="font-style:italic;">Alıcı Portalı</span></h1>
+          </div>
+          <button class="btn-primary">
+            <svg width="18" height="18" stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Yeni Teklif Talebi Oluştur
+          </button>
+        </div>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="stat-label">Aktif Talepler</div><div class="stat-val">12</div><div class="stat-sub">+2 Bu hafta</div></div>
+          <div class="stat-card"><div class="stat-label">Gelen Teklifler</div><div class="stat-val">48</div><div class="stat-sub">Ort. 4 teklif/talep</div></div>
+          <div class="stat-card"><div class="stat-label">Tamamlanan Alımlar</div><div class="stat-val">156</div><div class="stat-sub">8.4M TRY Hacim</div></div>
+        </div>
+        <div class="rfq-table-wrap">
+          <div class="rfq-table-head">
+            <h2 style="font-family:var(--serif); font-size:20px;">Geçmiş Taleplerim</h2>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input class="search-input" placeholder="Taleplerde ara..." />
+              </div>
+              <button class="page-btn" style="padding:8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="10" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>RFQ Kodu</th><th>Malzeme Adı</th><th>Miktar</th><th>Tarih</th><th>Teklifler</th><th>Durum</th><th style="text-align:center;">İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono-cell">RFQ-2024-001</td><td class="primary-cell">S420 Beton Çeliği</td><td>150 Ton</td><td>20.03.2024</td><td><span class="badge-bid">12 Teklif</span></td><td><span class="status-badge status-collecting">Teklif Toplanıyor</span></td><td style="text-align:center;"><button style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:4px;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-faint)'">›</button></td></tr>
+                <tr><td class="mono-cell">RFQ-2024-002</td><td class="primary-cell">C35 Hazır Beton</td><td>2000 m³</td><td>18.03.2024</td><td><span class="badge-bid">4 Teklif</span></td><td><span class="status-badge status-review">Değerlendirmede</span></td><td style="text-align:center;"><button style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:4px;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-faint)'">›</button></td></tr>
+                <tr><td class="mono-cell">RFQ-2024-003</td><td class="primary-cell">Ytong Duvar Bloğu</td><td>500 Palet</td><td>15.03.2024</td><td><span class="badge-bid">8 Teklif</span></td><td><span class="status-badge status-done">Tamamlandı</span></td><td style="text-align:center;"><button style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:4px;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-faint)'">›</button></td></tr>
+                <tr><td class="mono-cell">RFQ-2024-004</td><td class="primary-cell">Plywood Kalıp</td><td>1200 Adet</td><td>12.03.2024</td><td><span class="badge-bid">0 Teklif</span></td><td><span class="status-badge status-cancelled">İptal Edildi</span></td><td style="text-align:center;"><button style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:4px;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-faint)'">›</button></td></tr>
+                <tr><td class="mono-cell">RFQ-2024-005</td><td class="primary-cell">PVC Temel Membranı</td><td>4500 m²</td><td>10.03.2024</td><td><span class="badge-bid">15 Teklif</span></td><td><span class="status-badge status-done">Tamamlandı</span></td><td style="text-align:center;"><button style="background:none;border:none;color:var(--text-faint);cursor:pointer;padding:4px;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-faint)'">›</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rfq-table-foot">
+            <span>Toplam 42 kayıt gösteriliyor</span>
+            <div class="page-btns">
+              <button class="page-btn">Önceki</button>
+              <button class="page-btn">Sonraki</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════ SUPPLIER PORTAL ═══════════════════════ -->
+<div class="page" id="page-supplier">
+  <div class="supplier-wrap">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:64px; gap:32px; flex-wrap:wrap;">
+      <div>
+        <div class="section-label" style="margin-bottom:8px;">Tedarikçi Portalı</div>
+        <h1 class="section-title" style="margin-bottom:16px;">Fırsatları <em>Yakalayın</em></h1>
+        <p style="color:var(--text-dim); max-width:500px; font-weight:300;">Yetkinliklerinize uygun en yeni ihaleleri ve doğrudan satın alma taleplerini buradan takip edin.</p>
+      </div>
+      <button class="notif-btn">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div>
+          <div style="font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.12em;">Bildirimler</div>
+          <div style="font-size:14px; font-weight:500;">3 Yeni Talep</div>
+        </div>
+      </button>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card"><div class="overview-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="overview-lbl">Performans</div><div class="overview-val">98.4</div><div class="overview-sub">Puan</div></div>
+      <div class="overview-card"><div class="overview-icon"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="overview-lbl">Teklif Oranı</div><div class="overview-val">%64</div><div class="overview-sub">Başarı</div></div>
+      <div class="overview-card"><div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="overview-lbl">Sözleşmeler</div><div class="overview-val">24</div><div class="overview-sub">Aktif</div></div>
+      <div class="overview-card"><div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="overview-lbl">Şirket Profili</div><div class="overview-val">Eksiksiz</div><div class="overview-sub">%100 Onaylı</div></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px;">
+      <h2 style="font-family:var(--serif); font-size:24px;">Gelen İhaleler / Talepler</h2>
+      <div style="font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em;">Sıralama: <span style="color:var(--gold);">En Yeni</span></div>
+    </div>
+    <div class="tender-list">
+      <div class="tender-card">
+        <div class="tender-urgent-bar"></div>
+        <div class="tender-inner">
+          <div>
+            <div class="tender-meta"><span class="tender-id">TND-882</span><span class="tender-loc"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> İstanbul, TR</span></div>
+            <h3 class="tender-title">Havalimanı Terminal Projesi</h3>
+            <div class="tender-details">
+              <div class="tender-detail"><span class="tender-detail-lbl">Malzeme:</span><span class="tender-detail-val">Hazır Beton (C40/50)</span></div>
+              <div class="tender-detail"><span class="tender-detail-lbl">Miktar:</span><span class="tender-detail-val">12.000 m³</span></div>
+              <div class="tender-detail"><span class="tender-detail-lbl">Bütçe:</span><span class="tender-detail-val">14.5M TRY</span></div>
+            </div>
+          </div>
+          <div class="tender-right">
+            <div><div class="deadline-label">Son Başvuru</div><div class="deadline-urgent">2 gün kaldı</div></div>
+            <button class="btn-primary" style="padding:16px 32px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Fiyat Ver
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="tender-card">
+        <div class="tender-inner">
+          <div>
+            <div class="tender-meta"><span class="tender-id">TND-901</span><span class="tender-loc"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Ankara, TR</span></div>
+            <h3 class="tender-title">Toplu Konut Etap 2</h3>
+            <div class="tender-details">
+              <div class="tender-detail"><span class="tender-detail-lbl">Malzeme:</span><span class="tender-detail-val">İnşaat Demiri (Q12-Q24)</span></div>
+              <div class="tender-detail"><span class="tender-detail-lbl">Miktar:</span><span class="tender-detail-val">850 Ton</span></div>
+              <div class="tender-detail"><span class="tender-detail-lbl">Bütçe:</span><span class="tender-detail-val">22.1M TRY</span></div>
+            </div>
+          </div>
+          <div class="tender-right">
+            <div><div class="deadline-label">Son Başvuru</div><div class="deadline-normal">5 gün kaldı</div></div>
+            <button class="btn-primary" style="padding:16px 32px;"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Fiyat Ver</button>
+          </div>
+        </div>
+      </div>
+      <div class="tender-card">
+        <div class="tender-urgent-bar"></div>
+        <div class="tender-inner">
+          <div>
+            <div class="tender-meta"><span class="tender-id">TND-924</span><span class="tender-loc"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Bursa, TR</span></div>
+            <h3 class="tender-title">Köprü Kavşak Düzenleme</h3>
+            <div class="tender-details">
+              <div class="tender-detail"><span class="tender-detail-lbl">Malzeme:</span><span class="tender-detail-val">Bitümlü Sıcak Karışım</span></div>
+              <div class="tender-detail"><span class="tender-detail-lbl">Miktar:</span><span class="tender-detail-val">2.500 Ton</span></div>
+              <div class="tender-detail"><span class="tender-detail-lbl">Bütçe:</span><span class="tender-detail-val">5.2M TRY</span></div>
+            </div>
+          </div>
+          <div class="tender-right">
+            <div><div class="deadline-label">Son Başvuru</div><div class="deadline-urgent">12 saat kaldı</div></div>
+            <button class="btn-primary" style="padding:16px 32px;"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Fiyat Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px; text-align:center;"><button class="btn-ghost">Daha Fazla İhale Yükle</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ AUTH ═══════════════════════ -->
+<div class="page" id="page-auth">
+  <div class="auth-wrap">
+    <div class="auth-glow-top"></div>
+    <div class="auth-glow-bot"></div>
+    <div class="auth-card">
+      <div class="role-switcher">
+        <button class="role-btn active" id="role-buyer" onclick="setRole('buyer')">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Alıcı (Buyer)
+        </button>
+        <button class="role-btn" id="role-supplier" onclick="setRole('supplier')">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Tedarikçi
+        </button>
+      </div>
+      <h1 class="auth-title" id="auth-title">Tekrar Hoş Geldiniz</h1>
+      <p class="auth-sub" id="auth-sub">Küresel tedarik zincirine erişin ve taleplerinizi yönetin.</p>
+
+      <div class="register-fields" id="register-fields">
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input class="form-input" placeholder="Ad Soyad" />
+        </div>
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <input class="form-input" placeholder="Şirket Adı" />
+        </div>
+        <div class="form-group">
+          <svg class="form-icon" viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <input class="form-input" placeholder="Vergi Numarası / VAT ID" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <svg class="form-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input class="form-input" type="email" placeholder="E-posta Adresi" />
+      </div>
+      <div class="form-group">
+        <svg class="form-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input class="form-input" type="password" placeholder="Şifre" />
+      </div>
+      <button class="auth-submit" id="auth-submit-btn">
+        Giriş Yap
+        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <div class="auth-toggle">
+        Henüz hesabınız yok mu?
+        <button class="auth-toggle-btn" id="auth-toggle-btn" onclick="toggleAuthMode()">Üye Olun</button>
+      </div>
+    </div>
+    <button class="auth-back" onclick="showPage('home')">
+      Anasayfaya Dön
+      <svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CATALOG ═══════════════════════ -->
+<div class="page" id="page-catalog">
+  <div class="catalog-wrap">
+    <div class="section-label">Ürün Kataloğu</div>
+    <h1 class="section-title">Sertifikalı <em>Malzeme Kataloğu</em></h1>
+    <div class="catalog-grid">
+      <div class="catalog-card"><div class="catalog-img">çelik profil<br/>görseli</div><h3 class="catalog-title">HEA / HEB Profiller</h3><p class="catalog-sub">S235 – S420 kalite aralığında, 100–1000mm boy</p><div class="catalog-price">$847 / ton</div></div>
+      <div class="catalog-card"><div class="catalog-img">beton demiri<br/>görseli</div><h3 class="catalog-title">İnşaat Demiri</h3><p class="catalog-sub">Ø8–Ø32, B420C & B500C sertifikalı</p><div class="catalog-price">$612 / ton</div></div>
+      <div class="catalog-card"><div class="catalog-img">galvaniz sac<br/>görseli</div><h3 class="catalog-title">Galvaniz Sac</h3><p class="catalog-sub">0.4–3mm kalınlık, EN 10327 standartı</p><div class="catalog-price">$980 / ton</div></div>
+      <div class="catalog-card"><div class="catalog-img">bakır boru<br/>görseli</div><h3 class="catalog-title">Bakır Boru</h3><p class="catalog-sub">DN10–DN100, EN 1057 standartı</p><div class="catalog-price">$14.20 / m</div></div>
+      <div class="catalog-card"><div class="catalog-img">alüminyum profil<br/>görseli</div><h3 class="catalog-title">Alüminyum Profil</h3><p class="catalog-sub">6060, 6063 T5/T6, anodize & boya seçenekleri</p><div class="catalog-price">$2.18 / kg</div></div>
+      <div class="catalog-card"><div class="catalog-img">ytong blok<br/>görseli</div><h3 class="catalog-title">Ytong Duvar Bloğu</h3><p class="catalog-sub">10–30cm kalınlık, A3-A4 yoğunluk sınıfı</p><div class="catalog-price">₺4.200 / palet</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ RFQ ═══════════════════════ -->
+<div class="page" id="page-rfq">
+  <div class="inner-page-wrap">
+    <div class="section-label">E-İhale Sistemi</div>
+    <h1 class="section-title">Teklif Talebi <em>Oluştur</em></h1>
+    <div style="background:var(--bg2); border:1px solid var(--gold-line); border-radius:8px; padding:40px;">
+      <div style="margin-bottom:24px;">
+        <label class="contact-form-label">Proje Adı</label>
+        <input class="contact-input" placeholder="Örn: İstanbul Terminal A Bloğu" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px;">
+        <div>
+          <label class="contact-form-label">Malzeme Kategorisi</label>
+          <input class="contact-input" placeholder="Çelik, Beton, Alüminyum..." style="margin-bottom:0;" />
+        </div>
+        <div>
+          <label class="contact-form-label">Gerekli Miktar</label>
+          <input class="contact-input" placeholder="Örn: 500 Ton" style="margin-bottom:0;" />
+        </div>
+      </div>
+      <div style="margin-bottom:24px;">
+        <label class="contact-form-label">Teknik Şartname</label>
+        <textarea class="contact-input" placeholder="Malzeme standartları, kalite gereksinimleri, teslimat koşulları..." style="min-height:100px;"></textarea>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:32px;">
+        <div>
+          <label class="contact-form-label">Teklif Son Tarihi</label>
+          <input class="contact-input" type="date" style="margin-bottom:0;" />
+        </div>
+        <div>
+          <label class="contact-form-label">Teslimat Lokasyonu</label>
+          <input class="contact-input" placeholder="Şehir, İlçe" style="margin-bottom:0;" />
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;">RFQ Gönder ve Tedarikçileri Davet Et</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ LOGISTICS ═══════════════════════ -->
+<div class="page" id="page-logistics">
+  <div class="inner-page-wrap">
+    <div class="section-label">Lojistik Takip</div>
+    <h1 class="section-title">Sevkiyat <em>İzleme</em></h1>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="background:var(--bg2); border:1px solid var(--gold-line); border-radius:4px; padding:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;">SHP-2024-0041</div>
+          <div style="font-family:var(--serif); font-size:20px; margin-bottom:4px;">S420 Beton Çeliği — 150 Ton</div>
+          <div style="font-size:13px; color:var(--text-dim);">İzmir → İstanbul (Zeytinburnu)</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:4px;">Tahmini Varış</div>
+          <div style="font-size:15px; color:#4ade80; font-weight:500;">27 Nis 2026 — 14:00</div>
+        </div>
+      </div>
+      <div style="background:var(--bg2); border:1px solid var(--gold-line); border-radius:4px; padding:24px;">
+        <div style="display:flex; gap:0; position:relative; margin-bottom:32px;">
+          <div style="position:absolute; top:16px; left:16px; right:16px; height:2px; background:linear-gradient(90deg, var(--gold) 60%, rgba(255,255,255,0.1) 60%);"></div>
+          <div style="flex:1; text-align:center; position:relative; z-index:1;">
+            <div style="width:32px; height:32px; border-radius:50%; background:var(--gold); margin:0 auto 8px; display:flex; align-items:center; justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" stroke="#0a0a0a" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div style="font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em;">Yükleme</div>
+          </div>
+          <div style="flex:1; text-align:center; position:relative; z-index:1;">
+            <div style="width:32px; height:32px; border-radius:50%; background:var(--gold); margin:0 auto 8px; display:flex; align-items:center; justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" stroke="#0a0a0a" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div style="font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.08em;">Yolda</div>
+          </div>
+          <div style="flex:1; text-align:center; position:relative; z-index:1;">
+            <div style="width:32px; height:32px; border-radius:50%; background:var(--bg2); border:2px solid rgba(255,255,255,0.15); margin:0 auto 8px;"></div>
+            <div style="font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em;">Gümrük</div>
+          </div>
+          <div style="flex:1; text-align:center; position:relative; z-index:1;">
+            <div style="width:32px; height:32px; border-radius:50%; background:var(--bg2); border:2px solid rgba(255,255,255,0.15); margin:0 auto 8px;"></div>
+            <div style="font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em;">Teslim</div>
+          </div>
+        </div>
+        <div style="background:var(--bg); border-radius:4px; padding:16px; font-size:13px; color:var(--text-dim); border:1px solid rgba(255,255,255,0.05);">
+          <strong style="color:var(--text);">Son Konum:</strong> Manisa yakınları — TIR-41 İzmir–İstanbul güzergahında, planlanan rota üzerinde.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ INVESTORS ═══════════════════════ -->
+<div class="page" id="page-investors">
+  <div class="investors-wrap">
+    <div class="section-label">Yatırımcı İlişkileri</div>
+    <h1 class="section-title">Büyüme <em>Verisi</em></h1>
+    <div class="investors-metrics">
+      <div class="metric-card"><div class="metric-lbl">Toplam İşlem Hacmi</div><div class="metric-val">$42M</div><div class="metric-sub">Kuruluştan bu yana</div></div>
+      <div class="metric-card"><div class="metric-lbl">Kayıtlı Tedarikçi</div><div class="metric-val">1.840</div><div class="metric-sub">18 ülke</div></div>
+      <div class="metric-card"><div class="metric-lbl">Aktif Alıcı</div><div class="metric-val">320+</div><div class="metric-sub">EPC & Sanayi</div></div>
+      <div class="metric-card"><div class="metric-lbl">Aylık Büyüme</div><div class="metric-val">%23</div><div class="metric-sub">Son 6 ay ort.</div></div>
+    </div>
+    <div style="background:var(--bg2); border:1px solid var(--gold-line); padding:48px; border-radius:4px;">
+      <h2 style="font-family:var(--serif); font-size:28px; margin-bottom:16px;">Yatırım Özeti</h2>
+      <p style="color:var(--text-dim); font-size:15px; line-height:1.8; margin-bottom:32px;">Consvectum, inşaat ve sanayi tedarik zincirinin dijitalleşmesine odaklanan B2B SaaS platformudur. Seri A öncesi aşamasında, stratejik yatırımcı ortaklıkları değerlendirme sürecindeyiz.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Yatırımcı Brifing Talep Et</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div class="section-label">İletişim & Destek</div>
+    <h1 class="section-title">Demo <em>Başlatın</em></h1>
+    <div class="contact-grid">
+      <div>
+        <label class="contact-form-label">Ad Soyad</label>
+        <input class="contact-input" placeholder="Ahmet Yılmaz" />
+        <label class="contact-form-label">Şirket</label>
+        <input class="contact-input" placeholder="ABC İnşaat A.Ş." />
+        <label class="contact-form-label">E-posta</label>
+        <input class="contact-input" type="email" placeholder="a.yilmaz@abc.com.tr" />
+        <label class="contact-form-label">Mesaj</label>
+        <textarea class="contact-input" placeholder="Proje detaylarını veya sorunuzu yazın..."></textarea>
+        <button class="btn-primary" style="width:100%; justify-content:center; margin-top:8px;">Gönder</button>
+      </div>
+      <div style="padding-top:8px;">
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-1.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 14.92z"/></svg></div>
+          <div><div class="contact-info-lbl">Telefon</div><div class="contact-info-val">+90 212 000 00 00</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="contact-info-lbl">E-posta</div><div class="contact-info-val">info@consvectum.com</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><div class="contact-info-lbl">Adres</div><div class="contact-info-val">Levent, İstanbul, Türkiye</div></div>
+        </div>
+        <div style="background:var(--bg2); border:1px solid var(--gold-line); padding:32px; border-radius:4px; margin-top:32px;">
+          <h3 style="font-family:var(--serif); font-size:22px; margin-bottom:12px;">Demo Süreci</h3>
+          <p style="font-size:14px; color:var(--text-dim); line-height:1.8;">Talebi aldıktan sonra 24 saat içinde uzmanlarımız sizi arar. Projenize özel bir demo oturumu planlanır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="about-hero">
+      <div>
+        <div class="section-label">Hakkımızda</div>
+        <h1 class="section-title" style="margin-bottom:24px;">Tedarik dünyasını <em>yeniden tasarlıyoruz</em></h1>
+        <p style="color:var(--text-dim); line-height:1.8; margin-bottom:20px;">Consvectum, 2022 yılında İstanbul'da kuruldu. EPC yüklenicilerinin ve sanayi alıcılarının tedarik süreçlerindeki kronik verimsizliklerini ortadan kaldırmak amacıyla geliştirilmiş bir B2B procurement platformudur.</p>
+        <p style="color:var(--text-dim); line-height:1.8;">Platformumuz bugün 18 farklı ülkede 1.800'den fazla tedarikçiyle bağlantı kurarak 42M USD'yi aşkın işlem hacmine ulaştı.</p>
+      </div>
+      <div style="background:var(--bg2); border:1px solid var(--gold-line); padding:48px; border-radius:4px; display:flex; flex-direction:column; gap:32px;">
+        <div><div style="font-family:var(--serif); font-size:48px; color:var(--gold); line-height:1;">2022</div><div style="font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;">Kuruluş Yılı</div></div>
+        <div style="height:1px; background:var(--gold-line);"></div>
+        <div><div style="font-family:var(--serif); font-size:48px; color:var(--gold); line-height:1;">18</div><div style="font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;">Aktif Ülke</div></div>
+        <div style="height:1px; background:var(--gold-line);"></div>
+        <div><div style="font-family:var(--serif); font-size:48px; color:var(--gold); line-height:1;">$42M</div><div style="font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.1em; margin-top:4px;">İşlem Hacmi</div></div>
+      </div>
+    </div>
+    <h2 style="font-family:var(--serif); font-size:36px; margin-bottom:32px;">Ekibimiz</h2>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">AK</div><h3 class="team-name">Ahmet Kaya</h3><div class="team-role">CEO & Kurucu</div></div>
+      <div class="team-card"><div class="team-avatar">SÖ</div><h3 class="team-name">Selin Öztürk</h3><div class="team-role">CTO</div></div>
+      <div class="team-card"><div class="team-avatar">MY</div><h3 class="team-name">Mert Yıldız</h3><div class="team-role">Baş Ürün Sorumlusu</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── Page Router ──────────────────────────────────────────────
+  const pages = ['home','buyer','supplier','auth','catalog','rfq','logistics','investors','contact','about'];
+
+  function showPage(id) {
+    pages.forEach(p => {
+      const el = document.getElementById('page-' + p);
+      if (el) el.classList.toggle('active', p === id);
+    });
+    // update nav links
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const target = document.getElementById('nl-' + id);
+    if (target) target.classList.add('active');
+    // scroll to top
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ─── Navbar scroll effect ──────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ─── Auth mode toggle ──────────────────────────────────────────
+  let authMode = 'login';
+  let authRole = 'buyer';
+
+  function toggleAuthMode() {
+    authMode = authMode === 'login' ? 'register' : 'login';
+    const isReg = authMode === 'register';
+    document.getElementById('register-fields').classList.toggle('open', isReg);
+    document.getElementById('auth-title').textContent = isReg ? 'Platforma Katılın' : 'Tekrar Hoş Geldiniz';
+    document.getElementById('auth-submit-btn').childNodes[0].nodeValue = isReg ? 'Hesap Oluştur ' : 'Giriş Yap ';
+    document.getElementById('auth-toggle-btn').textContent = isReg ? 'Giriş Yapın' : 'Üye Olun';
+    const p = document.querySelector('.auth-toggle');
+    p.childNodes[0].nodeValue = isReg ? 'Zaten hesabınız var mı?' : 'Henüz hesabınız yok mu?';
+    updateAuthSub();
+  }
+
+  function setRole(role) {
+    authRole = role;
+    document.getElementById('role-buyer').classList.toggle('active', role === 'buyer');
+    document.getElementById('role-supplier').classList.toggle('active', role === 'supplier');
+    updateAuthSub();
+  }
+
+  function updateAuthSub() {
+    const subs = {
+      buyer: 'Küresel tedarik zincirine erişin ve taleplerinizi yönetin.',
+      supplier: 'Ürünlerinizi sergileyin ve yeni iş fırsatları yakalayın.'
+    };
+    document.getElementById('auth-sub').textContent = subs[authRole];
+  }
+
+  // ─── Sidebar tabs (Buyer) ──────────────────────────────────────
+  function setTab(tab) {
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-gold: #c8a96e;
+  --color-gold-dim: rgba(200, 169, 110, 0.15);
+  --color-gold-line: rgba(200, 169, 110, 0.3);
+  --color-text-primary: #e8e4dc;
+  --color-text-dim: rgba(232, 228, 220, 0.7);
+  --color-text-faint: rgba(232, 228, 220, 0.3);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gold-line);
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-bg font-sans text-[13px] font-medium tracking-[0.08em] uppercase px-9 py-3.5 rounded-[4px] cursor-pointer no-underline transition-all duration-200 inline-block hover:opacity-90 hover:-translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-text-dim font-sans text-[13px] font-normal tracking-[0.08em] uppercase px-9 py-3.5 border border-white/15 rounded-[4px] cursor-pointer no-underline transition-all duration-200 inline-block hover:border-gold-line hover:text-text-primary;
+  }
+
+  .section-label {
+    @apply text-[11px] font-medium tracking-[0.25em] uppercase text-gold mb-5 flex items-center gap-3 before:content-[''] before:block before:w-8 before:h-[1px] before:bg-gold-line;
+  }
+
+  .section-title {
+    @apply font-serif text-[clamp(36px,4vw,58px)] font-light leading-[1.1] text-text-primary mb-12;
+  }
+
+  .section-title em {
+    @apply italic text-gold not-italic;
+  }
+  
+  .active-nav-link {
+    @apply !text-gold;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

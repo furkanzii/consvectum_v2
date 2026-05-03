@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user profiles (Buyers and Suppliers)",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "taxId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["buyer", "supplier", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "role", "createdAt"]
+    },
+    "RFQ": {
+      "title": "RFQ",
+      "description": "Request for Quotation created by Buyers",
+      "type": "object",
+      "properties": {
+        "material": { "type": "string" },
+        "quantity": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["Teklif Toplanıyor", "Değerlendirmede", "Tamamlandı", "İptal Edildi"] },
+        "buyerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["material", "quantity", "status", "buyerId", "createdAt"]
+    },
+    "Bid": {
+      "title": "Bid",
+      "description": "Quotation submitted by Suppliers for an RFQ",
+      "type": "object",
+      "properties": {
+        "rfqId": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "price": { "type": "number" },
+        "deliveryTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rfqId", "supplierId", "price", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/rfqs/{rfqId}": {
+      "schema": "RFQ",
+      "description": "Global RFQ list"
+    },
+    "/rfqs/{rfqId}/bids/{bidId}": {
+      "schema": "Bid",
+      "description": "Bids for a specific RFQ"
+    }
+  }
+}
